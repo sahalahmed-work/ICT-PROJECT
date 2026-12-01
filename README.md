@@ -1,6 +1,6 @@
 # Parking Fee Calculator & Records Management System
 
-A lightweight web-based Parking Fee Calculator and Records Manager built with **HTML/CSS/JavaScript**, **Python (Flask)**, and **Microsoft Access (`.accdb`)**. It calculates parking charges automatically based on vehicle type and duration, and stores/retrieves records directly from an MS Access database.
+A lightweight web-based Parking Fee Calculator and Records Manager built with **HTML/CSS/JavaScript**, **Python (Flask)**, and **Microsoft Access (`.accdb`)**. It calculates parking charges automatically based on vehicle type and duration, tracks live revenue/vehicle analytics, supports filtering and record deletion, prints customer receipts, and stores/retrieves records directly from an MS Access database.
 
 ---
 
@@ -11,7 +11,15 @@ A lightweight web-based Parking Fee Calculator and Records Manager built with **
   * **Bike:** Rs. 50 / hour
 * **Ceiling Hour Billing:** Any partial hour is rounded up to the next full hour (`Math.ceil`).
 * **Overnight Parking Support:** Automatically handles exit times that cross midnight into the next day.
-* **MS Access Integration:** Saves entries and fetches historical records via REST API endpoints using `pyodbc`.
+* **Live Hisaab / Revenue Dashboard:** Displays summary cards and table totals for:
+  * Total Kamayi / Revenue (Rs.)
+  * Total Vehicles parked (with Car vs. Bike count)
+  * Category-wise revenue breakdown (Car vs. Bike)
+  * Total billed hours
+* **Smart Filtering & Search:** Filter records and live hisaab by **Date**, **Vehicle Type** (`Car` / `Bike`), or search by **Vehicle Number** (e.g., `CCT-087`).
+* **Print Parking Slip:** Generate and print a clean receipt for any saved parking entry.
+* **Delete Records:** Remove incorrect or unwanted entries directly from the MS Access database.
+* **MS Access Integration:** Saves, queries, and deletes entries via REST API endpoints using `pyodbc`.
 * **12-Hour Time Display:** Automatically formats stored `24-hour` time strings into readable `AM/PM` format in the records table.
 
 ---
@@ -20,8 +28,9 @@ A lightweight web-based Parking Fee Calculator and Records Manager built with **
 
 ```text
 parking-system/
-├── app.py                   # Flask backend and MS Access database operations
+├── app.py                   # Flask backend, analytics aggregation, and MS Access queries
 ├── Parking_System.accdb     # Microsoft Access database file
 ├── README.md                # Project documentation
 └── templates/
-    └── Parking.html         # Frontend UI, styling, and fee calculation logic
+    └── Parking.html         # Frontend UI, live summary cards, filters, slip & table logic
+
